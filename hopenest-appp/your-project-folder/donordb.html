@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard | Hopenest</title>
+    <link rel="stylesheet" href="donordb.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="header-logo"></div>
+            <div class="header-title-text" id="welcomeMessage">Welcome, Donor!</div> 
+            <a href="profile.html" class="profile-link" title="Profile"><i class="fas fa-user-circle"></i></a>
+        </header>
+
+        <main class="content-area p-5">
+            
+            <section class="summary-card-section p-0">
+                <div class="summary-card">
+                    <div class="summary-label">250 Meals Saved</div>
+                    <div class="summary-label">150 kg CO<sub>2</sub> Reduced</div>
+                </div>
+            </section>
+
+            <section class="card-section mb-6">
+                <h2 class="section-title">Upcoming Pickups</h2>
+                <div class="pickup-card">
+                    <div class="pickup-item-detail">Recipient: <strong>St. Mary’s Shelter</strong></div>
+                    <div class="pickup-time-loc">
+                        <span><i class="far fa-clock"></i> Today, 4:00 PM</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Main St</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card-section">
+                <h2 class="section-title">My Active Donations</h2>
+                <div class="donation-list">
+                    
+                    <div class="donation-item">
+                        <img src="../assets/img/lunch1.jpg" alt="Pasta & Salad" class="donation-img">
+                        <div class="donation-info">
+                            <div class="donation-label">Leftover Catering - Pasta & Salad</div>
+                            <div class="donation-qty">Quantity: ~20 Meals</div>
+                            <span class="status pending">Pending Request</span>
+                        </div>
+                        <a href="#" class="item-action-btn"><i class="fas fa-chevron-right"></i></a>
+                    </div>
+                    
+                    <div class="donation-item">
+                        <img src="../assets/img/lunch2.jpg" alt="Tomatoes" class="donation-img">
+                        <div class="donation-info">
+                            <div class="donation-label">Fresh Produce - Tomatoes</div>
+                            <div class="donation-qty">Quantity: 5 kg</div>
+                            <span class="status ready">Ready for Pickup</span>
+                        </div>
+                        <a href="#" class="item-action-btn"><i class="fas fa-chevron-right"></i></a>
+                    </div>
+                    
+                </div>
+            </section>
+        </main>
+        
+        <a href="add-donation.html" class="fab-btn" title="Add New Donation">
+            <i class="fas fa-plus"></i>
+        </a>
+
+    </div>
+
+    <script src="donordb.js"></script>
+</body>
+</html>

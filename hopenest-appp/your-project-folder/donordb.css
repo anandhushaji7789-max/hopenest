@@ -1,0 +1,248 @@
+/* Global Reset and Body Setup */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f0f0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* App Container (Simulates Phone Screen) */
+.app-container {
+    width: 375px; 
+    height: 812px; 
+    background-color: #f7f7f0; /* Light cream background for main content area */
+    border-radius: 40px; 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15); /* Stronger shadow */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+    position: relative; 
+}
+
+/* --- Header / Top Bar (Refined for Centering) --- */
+.app-header {
+    background-color: #ffffff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    height: 60px;
+}
+
+/* Placeholder balances the Profile icon's width for perfect centering */
+.header-space-filler {
+    width: 24px; 
+    height: 24px;
+}
+
+.header-title-text {
+    font-size: 16px;
+    font-weight: 600; 
+    color: #333;
+}
+
+.profile-link {
+    color: #17604f;
+    font-size: 34px;
+    text-decoration: none;
+}
+
+/* --- Main Content Area --- */
+.content-area {
+    flex-grow: 1; 
+    overflow-y: auto; 
+    padding: 20px; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-title {
+    font-size: 16px; 
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* --- Summary Card Section (The Large Dark Green Metrics Block) --- */
+.summary-card-section {
+    background-color: #17604f;
+    color: #ffffff;
+    padding: 26px;
+    border-radius: 40px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px; 
+    text-align: center;
+}
+
+.summary-label {
+    font-size: 20px; 
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* --- Upcoming Pickups Card (Light Yellow Card Block) --- */
+.pickup-card {
+    background-color: #fff9e6; 
+    border: 1px solid #f0e0c0;
+    border-radius: 12px;
+    padding: 15px;
+    color: #333;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); 
+}
+
+.pickup-item-detail {
+    font-size: 15px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.pickup-time-loc {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.pickup-time-loc .location-display {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.pickup-time-loc i {
+    color: #17604f;
+    font-size: 16px;
+}
+
+/* --- Active Donations List (Individual White Card Blocks) --- */
+.donation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.donation-item {
+    background-color: #ffffff; 
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); 
+    border: none; 
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.donation-item:active {
+    transform: scale(0.98);
+}
+
+.donation-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.donation-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.donation-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+.donation-qty {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Status Tags (Pending/Ready) */
+.status-group {
+    display: flex;
+    gap: 5px;
+}
+.status {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 15px;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.status.pending {
+    background-color: #fce3ce; 
+    color: #b76c33; 
+}
+
+.status.ready {
+    background-color: #e6f3ea; 
+    color: #17604f; 
+}
+
+/* --- Floating Action Button (FAB) and Text --- */
+.fab-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.fab-btn {
+  width: 55px;
+  height: 55px;
+  background-color: #17604f;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  text-decoration: none;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  transition: background-color 0.2s;
+  margin-bottom: 8px;
+
+  /* 👇 Add these lines */
+  position: fixed;
+  bottom: 80px;              /* Distance from bottom */
+  left: 50%;                 /* Position horizontally center */
+  transform: translateX(-50%); /* Perfect centering */
+}
+
+.fab-btn:hover {
+    background-color: #1F3B13; 
+}
+
+.fab-btn-label {
+    font-size: 14px;
+    color: #17604f;
+    text-decoration: none;
+    font-weight: 500;
+}

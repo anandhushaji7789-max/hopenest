@@ -1,0 +1,223 @@
+/* Basic Reset and Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f0f0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* App Container (Simulates Phone Screen) */
+.app-container {
+    width: 375px; 
+    height: 812px; 
+    background-color: #f7f7f0; /* Cream background for the app */
+    border-radius: 40px; 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+/* Header / Status Bar */
+.app-header {
+    background-color: #c9a66b; /* Light brown/tan header color from image */
+    padding: 15px 20px;
+    display: flex; 
+    align-items: center; 
+    position: relative; 
+}
+
+.header-title {
+    color: #333333; /* Darker title text */
+    font-size: 18px;
+    font-weight: 600;
+    flex-grow: 1; 
+    text-align: center; 
+}
+
+/* Back Button in Header */
+.back-btn {
+    color: #333333;
+    font-size: 20px;
+    text-decoration: none;
+    position: absolute; 
+    left: 20px;
+}
+
+/* Main Content Area */
+.content-area {
+    flex-grow: 1; 
+    padding: 15px 20px;
+    overflow-y: auto; 
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Profile Avatar */
+.profile-header {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #17604f; /* Green ring around avatar */
+    background-color: #ffffff;
+}
+
+/* General Section Styling */
+.section-card {
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Input Fields & Clickable Items */
+.input-field {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    /* Default cursor is now pointer, but we override it below */
+    cursor: default; 
+}
+
+.input-field:last-child {
+    margin-bottom: 0;
+}
+
+.input-field label {
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+    /* ADDED: Ensure label has space */
+    min-width: 80px; 
+}
+
+.input-field i {
+    color: #888;
+    font-size: 16px;
+}
+
+/* Specific styling for fields that look like input boxes */
+.input-section .input-field {
+    border: 1px solid #ddd;
+}
+
+/* --- CRITICAL ADDITIONS FOR LIVE INPUT FIELDS --- */
+
+/* Styles for active input fields (Username, Password) */
+.input-field.active-input {
+    justify-content: flex-start; /* Align label and input to the start */
+    gap: 15px;
+    cursor: default; /* Make sure these aren't clickable actions */
+}
+
+.profile-input {
+    flex-grow: 1; /* Allow input to take remaining space */
+    border: none;
+    font-size: 16px;
+    color: #333;
+    padding: 0;
+    background: none;
+    outline: none;
+    text-align: right; /* Align text to the right side of the box */
+}
+.profile-input::placeholder {
+    color: #aaa;
+}
+
+/* If you have a separate field for clickable actions (like Feedback/Support) */
+.input-field.action-field {
+    cursor: pointer;
+}
+
+/* --- END CRITICAL ADDITIONS --- */
+
+
+/* Address Input Styling */
+.address-field input {
+    width: 100%;
+    border: none;
+    font-size: 16px;
+    color: #333;
+    padding: 0;
+    background: none;
+    outline: none;
+    /* REVISED: Address input should align left, not use .profile-input rules */
+    text-align: left; 
+}
+.address-field input::placeholder {
+    color: #888;
+}
+
+
+/* Read-Only Fields (like Phone Number) */
+.input-field.read-only {
+    cursor: default;
+    border: none;
+}
+.input-field.read-only .detail-value {
+    color: #333333;
+    font-weight: 500;
+}
+
+/* Account Settings (Top section without explicit title) */
+.account-settings .input-field:first-child {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+.account-settings .input-field:last-child {
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+
+/* Bottom Action Button (Save Changes) */
+.bottom-action {
+    padding: 15px 20px;
+    background-color: #f7f7f0; 
+    border-top: 1px solid #eeeeee;
+}
+
+.save-changes-btn {
+    width: 100%;
+    background-color: #17604f; /* Dark green */
+    color: #ffffff;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.save-changes-btn:hover {
+    background-color: #17604f; 
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetary Donation</title>
+    
+    <link rel="stylesheet" href="mrd.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="app-header">
+            <a href="userdb.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+            <h1 class="header-title">Monetary Donation</h1>
+        </header>
+
+        
+        <main class="content-area">
+            
+            <section class="mission-statement">
+                <h2>Support Our Mission</h2>
+                <p>Your contribution helps us save more food and feed more people. Every donation makes a difference.</p>
+            </section>
+            
+            <section class="donation-amount-section">
+                <div class="amount-buttons" id="amount-buttons">
+                    <button class="amount-btn active" data-amount="5">$5</button>
+                    <button class="amount-btn" data-amount="25">25</button>
+                    <button class="amount-btn" data-amount="50">50</button>
+                    <button class="amount-btn" data-amount="100">100</button> 
+                    <button class="amount-btn" data-amount="1000">1000</button>
+                </div>
+                
+                <div class="other-amount-field">
+                    <input type="number" id="other-amount-input" placeholder="Other Amount">
+                </div>
+            </section>
+            
+            <section class="donation-frequency-section">
+                <label class="radio-container">
+                    <input type="radio" name="frequency" value="one-time" checked>
+                    One-time
+                </label>
+                <label class="radio-container">
+                    <input type="radio" name="frequency" value="monthly">
+                    Monthly
+                </label>
+            </section>
+
+            <section class="payment-info-section">
+                <h3 class="payment-title">Payment Information</h3>
+                
+                <div class="input-field payment-input-field">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" class="payment-input" placeholder="XXXX XXXX XXXX 4678" maxlength="19">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="input-field payment-input-field cvv-field">
+                    <label for="cvv">CVV</label>
+                    <input type="password" id="cvv" class="payment-input" placeholder="•••" maxlength="4">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="input-field payment-input-field expiry-field">
+                    <label for="expiry-date">Expiry Date</label>
+                    <input type="text" id="expiry-date" class="payment-input" placeholder="MM/YY" maxlength="5">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="input-field payment-input-field">
+                    <label for="name-on-card">Name on Card</label>
+                    <input type="text" id="name-on-card" class="payment-input" placeholder="John Doe">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div id="error-message" class="error-message"></div>
+            </section>
+            
+        </main>
+
+        
+        <div class="bottom-action">
+            <button class="complete-donation-btn" id="complete-donation-btn">Complete Donation</button>
+        </div>
+
+    </div>
+
+    <script src="mrd.js"></script>
+</body>
+</html>

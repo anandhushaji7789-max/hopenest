@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Your Role</title>
+  <link rel="stylesheet" href="assets/css/role.css">
+</head>
+<body>
+  <div class="container">
+    <div class="title">Select Your Role</div>
+    <button class="role-btn" id="donorBtn">Donor</button>
+    <button class="role-btn" id="userBtn">User</button>
+    <button class="role-btn" id="adminBtn">Admin</button>
+  </div>
+
+  <script>
+    // Role selection logic
+    document.getElementById("donorBtn").addEventListener("click", function() {
+      sessionStorage.setItem("selectedRole", "donor");
+      window.location.href = "donor.html";
+    });
+
+    document.getElementById("userBtn").addEventListener("click", function() {
+      sessionStorage.setItem("selectedRole", "user");
+      window.location.href = "user.html";
+    });
+
+    document.getElementById("adminBtn").addEventListener("click", function() {
+      sessionStorage.setItem("selectedRole", "admin");
+      window.location.href = "admin.html";
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+

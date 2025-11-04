@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Signup | Hopenest</title>
+  <link rel="stylesheet" href="assets/css/donor.css">
+</head>
+<body>
+  <div class="signup-container">
+    <img src="assets/img/logo.png" alt="Hopenest Logo" class="logo">
+
+    <h2 class="title">Hopenest</h2>
+    <h3 class="subtitle">Donor Signup</h3>
+
+    <form id="donorForm" class="signup-form">
+      <input type="email" id="email" placeholder="Email" required>
+      <div class="password-field">
+        <input type="password" id="password" placeholder="Password" required>
+        <span class="toggle-eye" id="togglePassword">👁️</span>
+      </div>
+      <input type="text" id="fullName" placeholder="Full Name" required>
+      <input type="tel" id="phone" placeholder="Phone (10 digits)" required>
+      <input type="text" id="licenseNumber" placeholder="License Number (13 alphanumeric)" required>
+      <input type="text" id="aadhaar" placeholder="Aadhaar Number (12 digits)" required>
+      <input type="file" id="licenseFile" accept=".jpg,.jpeg,.png,.pdf" style="display: none;">
+
+      <button type="button" id="uploadBtn" class="upload-btn">
+        Upload License <span class="upload-icon">⤴️</span>
+      </button>
+      <!-- Submit button -->
+      <button type="submit" class="submit-btn">Sign Up</button>
+      <!-- Back button -->
+      <a href="role.html" class="back-btn">←</a>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const donorForm = document.getElementById("donorForm");
+      const uploadBtn = document.getElementById("uploadBtn");
+      const licenseFile = document.getElementById("licenseFile");
+      const togglePassword = document.getElementById("togglePassword");
+      const passwordInput = document.getElementById("password");
+
+      // 👁️ Toggle password visibility
+      if (togglePassword && passwordInput) {
+        togglePassword.addEventListener("click", () => {
+          const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+          passwordInput.setAttribute("type", type);
+          togglePassword.textContent = type === "password" ? "👁️" : "🙈";
+        });
+      }
+
+      // 📤 Upload license file trigger
+      if (uploadBtn && licenseFile) {
+        uploadBtn.addEventListener("click", () => {
+          licenseFile.click();
+        });
+      }
+
+      // 🧾 Validate and submit form
+      donorForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = passwordInput.value.trim();
+        const fullName = document.getElementById("fullName").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const licenseNumber = document.getElementById("licenseNumber").value.trim();
+        const aadhaar = document.getElementById("aadhaar").value.trim();
+
+        // ✅ Regex patterns for validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+        const licensePattern = /^[A-Za-z0-9]{13}$/;
+        const aadhaarPattern = /^\d{12}$/;
+        const phonePattern = /^\d{10}$/;
+
+        // 🚫 Validation checks
+        if (!emailPattern.test(email)) {
+          alert("❌ Invalid email format");
+          return;
+        }
+        if (!passwordPattern.test(password)) {
+          alert("❌ Password must contain 8+ chars, uppercase, lowercase, number, and special symbol");
+          return;
+        }
+        if (!phonePattern.test(phone)) {
+          alert("❌ Phone must be 10 digits");
+          return;
+        }
+        if (!licensePattern.test(licenseNumber)) {
+          alert("❌ License number must be 13 alphanumeric characters");
+          return;
+        }
+        if (!aadhaarPattern.test(aadhaar)) {
+          alert("❌ Aadhaar must be 12 digits");
+          return;
+        }
+        if (!licenseFile.files.length) {
+          alert("❌ Please upload your license file");
+          return;
+        }
+
+        // ✅ Save donor data ONLY for CURRENT SESSION ATTEMPT
+        sessionStorage.setItem("signupEmail", email);
+        sessionStorage.setItem("signupPassword", password);
+        sessionStorage.setItem("signupRole", "donor");
+        sessionStorage.setItem("signupFullName", fullName);
+
+        alert("✅ Signup successful!");
+        window.location.href = "nxtpage.html";
+      });
+    });
+  </script>
+</body>
+</html>
+
+

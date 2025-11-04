@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Donation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="add-donation.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Add New Donation</h1>
+        <p class="step-info">Step 1/3: Food Details</p>
+        <form id="donation-form">
+            <div class="photo-upload-section input-block">
+                <label for="photo-input" class="photo-preview" id="photo-preview">
+                    <span class="photo-placeholder"></span>
+                </label>
+                <input type="file" id="photo-input" accept="image/*" multiple style="display:none">
+                <button type="button" id="upload-btn" class="upload-btn">Upload Photos</button>
+                <span class="photo-min">Food Photos (Min. 1)</span>
+            </div>
+            <div class="input-block">
+                <label class="field-title" for="restaurant">Restaurant/Event Name</label>
+                <input type="text" id="restaurant" name="restaurant" required>
+            </div>
+            <div class="input-block">
+                <label class="field-title" for="food-item">Food Item Name</label>
+                <input type="text" id="food-item" name="food-item" placeholder="e.g., Catering Leftover Biryani" required>
+            </div>
+            <div class="input-block">
+                <label class="field-title" for="food-type">Food Type</label>
+                <select id="food-type" name="food-type" size="5" required>
+                    <option>Prepared Meals</option>
+                    <option>Baked Goods</option>
+                    <option>Fresh Produce, Fresh Produce</option>
+                    <option>Etueh Eacains</option>
+                    <option>Etephi Cohats</option>
+                </select>
+            </div>
+            <div class="input-block quantity-row">
+                <label class="field-title" for="quantity">Quantity</label>
+                <input type="number" id="quantity" name="quantity" value="2" min="1" required>
+                <span class="unit">KG</span>
+                <span class="unit">Portions</span>
+            </div>
+            <div class="input-block expiry-block">
+                <label class="field-title" for="expiry">Expiry/Best By Time</label>
+                <input type="date" id="expiry" name="expiry" required>
+                <button type="button" class="plus-btn">+</button>
+            </div>
+            <button type="submit" class="next-btn">Next: Location & Pickup</button>
+        </form>
+    </div>
+    <script src="add-donation.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Hopenest</title>
+  <link rel="stylesheet" href="assets/css/login.css" />
+</head>
+<body>
+  <div class="login-container">
+    <img src="assets/img/logo.png" alt="Hopenest Logo" class="logo" />
+
+    <form class="login-form" id="loginForm">
+      <div class="input-group">
+        <input type="email" id="email" placeholder="Email" required />
+        <small class="error-message" id="emailError"></small>
+      </div>
+
+      <div class="input-group password-group">
+        <input type="password" id="password" placeholder="Password" required />
+        <span class="toggle-password" onclick="togglePassword()">👁️</span>
+        <small class="error-message" id="passwordError"></small>
+      </div>
+
+      <button type="submit" class="login-btn">Log in</button>
+
+      <p class="signup-text">
+        Don't have an account? 
+        <a href="role.html" id="signupLink">Sign up</a>
+      </p>
+    </form>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    function togglePassword() {
+      const pwd = document.getElementById("password");
+      pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+
+    // Validate password rules
+    function isValidPassword(password) {
+      const pwdRegex =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
+      return pwdRegex.test(password);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      const emailError = document.getElementById("emailError");
+      const passwordError = document.getElementById("passwordError");
+
+      // Reset error messages
+      emailError.textContent = "";
+      passwordError.textContent = "";
+
+      let isValid = true;
+
+      // Email validation
+      if (email === "") {
+        emailError.textContent = "Email is required.";
+        isValid = false;
+      } else if (!isValidEmail(email)) {
+        emailError.textContent = "Please enter a valid email address.";
+        isValid = false;
+      }
+
+      // Password validation
+      if (password === "") {
+        passwordError.textContent = "Password is required.";
+        isValid = false;
+      } else if (!isValidPassword(password)) {
+        passwordError.textContent =
+          "Password must be at least 8 chars, include uppercase, lowercase, number, and special character.";
+        isValid = false;
+      }
+
+      // Demo: Check with existing (mock) user
+      const demoEmail = "user@example.com";
+      const demoPassword = "Password@123";
+
+      if (isValid) {
+        if (email === demoEmail && password === demoPassword) {
+          document.body.classList.add("fade-out");
+          setTimeout(() => {
+            alert("Login successful! Redirecting...");
+            window.location.href = "home.html"; // You can change this later
+          }, 800);
+        } else {
+          passwordError.textContent = "Invalid email or password.";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Donation - Location & Pickup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="add-donation.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Add New Donation</h1>
+        <p class="step-info">Step 2/3: Location & Pickup</p>
+        <form id="location-form">
+            <div class="input-block">
+                <label class="field-title" for="restaurant">Restaurant/Event Name</label>
+                <input type="text" id="restaurant" name="restaurant" required placeholder="Enter Pickup Address">
+            </div>
+            <div class="input-block">
+                <label class="field-title" for="pickup1">Pickup Location</label>
+                <input type="text" id="pickup1" name="pickup1" required placeholder="Enter Pickup Address">
+            </div>
+            <div class="input-block">
+                <label class="field-title" for="pickup2">Pickup Location</label>
+                <input type="text" id="pickup2" name="pickup2" required placeholder="Enter Pickup Address">
+            </div>
+            <div class="input-block">
+                <label class="field-title" for="availability">Availability Time</label>
+                <input type="text" id="availability" name="availability" required placeholder="Landmark Near Pickup Location">
+            </div>
+            <div class="input-block expiry-block">
+                <input type="text" id="pincode" name="pincode" required placeholder="Pincode" maxlength="6" pattern="\d{6}">
+                <button type="button" class="plus-btn">&#128337;</button>
+            </div>
+            <div class="input-block">
+                <label class="field-title" for="notes">Additional Notes</label>
+                <textarea id="notes" name="notes" rows="2" required placeholder="Type instructions"></textarea>
+            </div>
+            <!-- Complete Donation button -->
+            <button type="submit" id="completeDonationBtn" class="next-btn">Complete Donation</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('location-form').onsubmit = function(event) {
+            event.preventDefault();
+            // Validate pincode is 6 digits
+            const pincode = document.getElementById('pincode').value;
+            if (!/^\d{6}$/.test(pincode)) {
+                alert("Pincode must be exactly 6 digits.");
+                return;
+            }
+            // Required field validation (handled by HTML5)
+            alert('Donation Completed Successfully!');
+
+            // Redirect to donation successful page inside your-project-folder
+            window.location.href = "donation-success.html";
+        };
+    </script>
+</body>
+</html>
+

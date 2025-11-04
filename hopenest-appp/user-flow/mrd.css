@@ -1,0 +1,261 @@
+/* Basic Reset and Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f0f0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* App Container (Simulates Phone Screen) */
+.app-container {
+    width: 375px; 
+    height: 812px; 
+    background-color: #f7f7f0; 
+    border-radius: 40px; 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+/* Header / Status Bar */
+.app-header {
+    background-color: #17604f; /* Dark Green Header */
+    padding: 15px 20px;
+    display: flex; 
+    align-items: center; 
+    position: relative; 
+}
+
+.header-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    flex-grow: 1; 
+    text-align: center; 
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+/* Back Button in Header */
+.back-btn {
+    color: #ffffff;
+    font-size: 20px;
+    text-decoration: none;
+    position: absolute; 
+    left: 20px;
+}
+
+/* Main Content Area */
+.content-area {
+    flex-grow: 1; 
+    padding: 20px;
+    overflow-y: auto; 
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Message Box Styling for JavaScript Errors/Success */
+.error-message {
+    display: none;
+    padding: 10px;
+    margin-top: -15px; /* Adjust spacing */
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+
+/* Mission Statement Section */
+.mission-statement h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.mission-statement p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Donation Amount Buttons */
+.donation-amount-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.amount-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.amount-btn {
+    flex-grow: 1;
+    background-color: #ffffff;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 12px 5px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.amount-btn.active, .amount-btn:hover {
+    background-color: #f3f3e8; /* Lighter cream/tan on active/hover */
+    border-color: #c9a66b; /* Tan border */
+    color: #c9a66b;
+}
+
+/* Other Amount Input */
+.other-amount-field input {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s;
+}
+
+.other-amount-field input:focus {
+    border-color: #17604f;
+}
+
+/* Frequency Selection (Radio Buttons) */
+.donation-frequency-section {
+    display: flex;
+    justify-content: flex-start;
+    gap: 40px;
+    font-size: 16px;
+    color: #333;
+}
+
+.radio-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Custom Radio Button Styling */
+.radio-container input {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #17604f;
+    border-radius: 50%;
+    appearance: none; /* Hide default radio */
+    outline: none;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.radio-container input:checked {
+    background-color: #17604f; 
+    border-color: #17604f;
+}
+.radio-container input:checked::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+/* Payment Information */
+.payment-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.payment-info-section {
+    /* Ensures stacking of all payment input fields */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-field {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #eee;
+}
+
+.payment-input-field label {
+    font-size: 14px;
+    color: #666;
+    min-width: 80px;
+}
+
+.payment-input {
+    flex-grow: 1;
+    border: none;
+    font-size: 16px;
+    color: #333;
+    background: none;
+    outline: none;
+    text-align: right;
+    padding: 0 10px;
+}
+
+.payment-input-field i {
+    color: #888;
+}
+
+/* --- REMOVED: Side-by-side Grouping Styles (expiry-cvv-group) --- */
+/* The previous HTML elements are now standalone input fields and should 
+   use the general .input-field styling for full width and stacking. */
+
+/* Bottom Action Button (Complete Donation) */
+.bottom-action {
+    padding: 15px 20px;
+    background-color: #f7f7f0; 
+    border-top: 1px solid #eeeeee;
+}
+
+.complete-donation-btn {
+    width: 100%;
+    background-color: #17604f; 
+    color: #ffffff;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.complete-donation-btn:hover {
+    background-color: #17604f; 
+}

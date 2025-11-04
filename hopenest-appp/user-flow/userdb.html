@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Listings Dashboard</title>
+    
+    <link rel="stylesheet" href="userdb.css"> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="app-header">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search food near you">
+            </div>
+        </header>
+
+        
+        <main class="content-area">
+            
+            <div class="view-toggle">
+                <button class="view-btn active" id="list-view-btn">List View</button>
+                
+            </div>
+
+            
+            <div class="listings-container">
+                <div class="listing-card">
+                    <img src="../assets/img/bakery.jpg" alt="Fresh Bakery Items" class="listing-image">
+                    <div class="listing-details">
+                        <h3 class="listing-title">Fresh Bakery Items</h3>
+                        <p class="listing-quantity">Quantity: ~25 Meals</p>
+                        <div class="listing-actions">
+                            <span class="time-left">30 min left</span>
+                            <button class="request-btn" data-redirect="userdd.html" data-listing="Fresh Bakery Items">Request</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <img src="../assets/img/lunch1.jpg" alt="Community Lunch Leftovers" class="listing-image">
+                    <div class="listing-details">
+                        <h3 class="listing-title">Community Lunch Leftovers</h3>
+                        <p class="listing-quantity">Quantity: 10 Meals</p>
+                        <p class="post-time">Posted 1h ago</p>
+                        <div class="listing-actions">
+                            <button class="request-btn" data-redirect="userdd.html" data-listing="Community Lunch Leftovers">Request</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <img src="../assets/img/lunch2.jpg" alt="Community Lunch Leftovers" class="listing-image">
+                    <div class="listing-details">
+                        <h3 class="listing-title">Community Lunch Leftovers</h3>
+                        <p class="listing-quantity">Quantity: 10 Meals</p>
+                        <div class="listing-actions">
+                            <button class="request-btn" data-redirect="userdd.html" data-listing="Community Lunch Leftovers">Request</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-compass"></i>
+                <span>Discover</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-search-location"></i>
+                <span>Requests</span>
+            </a>
+            <a href="#" class="nav-item" data-redirect="mrd.html">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span>Monetary Donation</span>
+            </a>
+            <a href="#" class="nav-item" data-redirect="prf.html">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+             
+        </nav>
+    </div>
+
+    <script src="userdb.js"></script>
+</body>
+</html>

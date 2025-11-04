@@ -1,0 +1,95 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5ecdc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.splash-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  animation: backgroundZoom 4s ease-in-out forwards;
+}
+
+/* ICON FALLS IN */
+.icon {
+  width: 180px;
+  opacity: 0;
+  transform: translateY(-120px) scale(0.9);
+  animation: iconFall 1.2s ease-out forwards, iconFadeOut 0.8s ease-in forwards 1.6s;
+}
+
+@keyframes iconFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-120px) scale(0.9);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(15px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ICON FADES OUT BEFORE LOGO APPEARS */
+@keyframes iconFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* LOGO POPS IN */
+.logo {
+  position: absolute;
+  width: 280px;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: logoPop 1.6s ease-out forwards;
+  animation-delay: 2.4s; /* Starts after icon fades out */
+}
+
+@keyframes logoPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* FADE OUT EVERYTHING */
+.fade-out {
+  animation: fadeOut 1.2s ease-in forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Optional: background zoom */
+@keyframes backgroundZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.03); }
+}
+
+

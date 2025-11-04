@@ -1,0 +1,166 @@
+body {
+    background: #fafaf2;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+}
+.container {
+    max-width: 370px;
+    margin: 40px auto;
+    padding: 22px 18px;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.08);
+}
+h1 {
+    color: #17604f;
+    font-size: 1.7em;
+    text-align: center;
+    margin: 8px 0 0 0;
+    font-weight: 600;
+}
+.step-info {
+    text-align: center;
+    font-size: 0.98em;
+    color: #3b3b3b;
+    margin-bottom: 18px;
+}
+.input-block {
+    background: #f7f6f3;
+    border-radius: 11px;
+    margin-bottom: 13px;
+    padding: 14px 13px 4px 13px;
+    box-shadow: 0 1.5px 6px #17604f09;
+}
+.field-title {
+    display: block;
+    color: #17604f;
+    font-size: 1.04em;
+    font-weight: 600;
+    margin-bottom: 4px;
+    letter-spacing: 0.2px;
+}
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 10px 11px;
+    font-size: 1em;
+    border: 1px solid #d7d7d7;
+    border-radius: 9px;
+    margin-bottom: 7px;
+    background: #f8f7f3;
+    transition: border .2s;
+}
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus {
+    border-color: #17604f;
+    outline: none;
+}
+select {
+    height: 100px;
+    font-size: 1em;
+    background: #f8f7f3;
+}
+.quantity-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.unit {
+    color: #555;
+    font-size: 0.96em;
+    margin-left: 6px;
+    font-weight: 500;
+}
+.expiry-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.plus-btn {
+    background: #f3f3ed;
+    color: #17604f;
+    font-size: 1.13em;
+    border: none;
+    border-radius: 11px;
+    padding: 6px 12px;
+    cursor: pointer;
+    box-shadow: 0 1.5px 8px #17604f09;
+}
+.next-btn {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px 0 14px 0;
+    background: #17604f;
+    color: #fff;
+    font-size: 1.09em;
+    border: none;
+    border-radius: 28px;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 1px 14px #17604f17;
+    transition: background 0.2s;
+    margin-bottom: 6px;
+}
+.next-btn:active {
+    background: #124d3e;
+}
+.photo-upload-section {
+    text-align: center;
+    margin-bottom: 10px;
+}
+.photo-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 8px auto;
+    background: #ebebeb;
+    border: 2px dashed #ccc;
+    border-radius: 18px;
+    cursor: pointer;
+    overflow: hidden;
+}
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+.photo-placeholder {
+    width: 80px;
+    height: 80px;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg') center/cover;
+    display: block;
+}
+.upload-btn {
+    background: #17604f;
+    color: #fff;
+    border: none;
+    padding: 11px 33px;
+    font-size: 1.09em;
+    border-radius: 24px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    margin-top: 6px;
+    font-weight: 500;
+    box-shadow: 0 1px 8px #17604f15;
+    transition: background 0.2s;
+}
+.upload-btn:active {
+    background: #124d3e;
+}
+.photo-min {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.94em;
+    color: #3b564d;
+    margin-bottom: 4px;
+}
+
+

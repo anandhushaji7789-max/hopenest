@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Signup | Hopenest</title>
+  <link rel="stylesheet" href="assets/css/user.css">
+</head>
+<body>
+  <div class="container">
+    <img src="assets/img/logo.png" alt="Hopenest Logo" class="logo">
+
+    <h2 class="title">Hopenest</h2>
+    <h3 class="subtitle">User Signup</h3>
+
+    <form id="signupForm">
+      <input type="text" id="fullname" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+
+      <div class="password-field">
+        <input type="password" id="password" placeholder="Password" required>
+        <span class="toggle-password" onclick="togglePassword('password', this)">👁️</span>
+      </div>
+
+      <div class="password-field">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <span class="toggle-password" onclick="togglePassword('confirmPassword', this)">👁️</span>
+      </div>
+
+      <label class="terms">
+        <input type="checkbox" id="terms" required>
+        I agree to the <a href="#">terms & conditions</a>
+      </label>
+
+      <button type="submit" class="create-btn">Sign Up</button>
+    </form>
+
+    <button id="backBtn" class="back-btn">←</button>
+  </div>
+
+  <script>
+    // 👁️ Password toggle function
+    function togglePassword(id, el) {
+      const input = document.getElementById(id);
+      if (input.type === "password") {
+        input.type = "text";
+        el.textContent = "🙈";
+      } else {
+        input.type = "password";
+        el.textContent = "👁️";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("signupForm");
+      const backBtn = document.getElementById("backBtn");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const fullName = document.getElementById("fullname").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const password = document.getElementById("password").value.trim();
+        const confirmPassword = document.getElementById("confirmPassword").value.trim();
+        const termsAccepted = document.getElementById("terms").checked;
+
+        // Validation
+        if (!fullName || !email || !password || !confirmPassword) {
+          alert("⚠️ Please fill in all required fields.");
+          return;
+        }
+        if (password.length < 6) {
+          alert("⚠️ Password must be at least 6 characters long.");
+          return;
+        }
+        if (password !== confirmPassword) {
+          alert("❌ Passwords do not match!");
+          return;
+        }
+        if (!termsAccepted) {
+          alert("⚠️ You must agree to the terms & conditions.");
+          return;
+        }
+        // Save for this session only
+        sessionStorage.setItem("signupFullName", fullName);
+        sessionStorage.setItem("signupEmail", email);
+        sessionStorage.setItem("signupPassword", password);
+        sessionStorage.setItem("signupRole", "user");
+
+        alert(`✅ Account created successfully! Welcome, ${fullName}.`);
+        window.location.href = "nxtpage.html";
+      });
+
+      // Back button to role selection
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          window.location.href = "role.html";
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+

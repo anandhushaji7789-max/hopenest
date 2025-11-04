@@ -1,0 +1,201 @@
+/* Basic Reset and Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f0f0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* App Container (Simulates Phone Screen) */
+.app-container {
+    width: 375px;
+    height: 812px;
+    background-color: #fff;
+    border-radius: 40px; 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+/* Header Section */
+.app-header {
+    background-color: #17604f; /* Dark green */
+    padding: 20px 20px 15px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-bar {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.search-bar i {
+    color: #999999;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    font-size: 16px;
+    color: #333333;
+    padding: 0;
+    background-color: transparent;
+}
+
+/* Main Content Area */
+.content-area {
+    flex-grow: 1;
+    padding: 15px 20px;
+    overflow-y: auto; 
+    background-color: #f7f7f0; /* Light cream background */
+}
+
+/* View Toggle (List/Map) */
+.view-toggle {
+    display: inline-block;
+    background-color: #eceee3; 
+    border-radius: 15px;
+    margin-bottom: 20px;
+    padding: 5px; 
+}
+
+.view-btn {
+    border: none;
+    background-color: transparent;
+    padding: 8px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #17604f;
+    transition: background-color 0.2s;
+}
+
+.view-btn.active {
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-weight: 600;
+}
+
+/* Food Listing Cards Container and Cards */
+.listings-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.listing-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.listing-image {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover;
+    display: block;
+}
+
+.listing-details {
+    padding: 15px;
+}
+
+.listing-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 5px;
+}
+
+.listing-quantity,
+.post-time {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 10px;
+}
+
+.listing-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.time-left {
+    background-color: #fce5cd; /* Light orange background */
+    color: #e69138; /* Darker orange text */
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.request-btn {
+    background-color: #17604f; /* Green button */
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.request-btn:hover {
+    background-color: #17604f;
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid #eeeeee;
+    background-color: #ffffff;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #999999;
+    font-size: 12px;
+    padding: 5px 0;
+    flex: 1;
+}
+
+.nav-item i {
+    font-size: 20px;
+    margin-bottom: 3px;
+}
+
+.nav-item.active {
+    color: #17604f; /* Green color for the active nav item */
+    font-weight: 600;
+}

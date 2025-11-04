@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #fae8c8;
+  font-family: 'Poppins', Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 200px;
+  height: auto;
+  display: block;
+  margin-bottom: 7px;
+  margin-top: 12px;
+}
+
+.slogan {
+  font-size: 18px;
+  font-weight: 700;
+  color: #17604f;
+  letter-spacing: 0.8px;
+  text-align: center;
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+
+.app-name {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 60px;
+  font-weight: 700;
+  color: #17604f;
+  text-align: center;
+  letter-spacing: 1.2px;
+  margin-bottom: 27px;
+  margin-top: 0;
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.login-input {
+  width: 100%;
+  max-width: 460px;
+  font-size: 22px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  font-family: inherit;
+  box-sizing: border-box;
+  box-shadow: 0 1px 8px rgba(51,106,37,0.09);
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-group .login-input {
+  padding-right: 50px;
+  margin-bottom: 0;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: #686b5d;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.login-btn {
+  width: 100%;
+  max-width: 460px;
+  padding: 17px 0;
+  background: #17604f;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  border: none;
+  border-radius: 16px;
+  margin-top: 16px;
+  margin-bottom: 18px;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+
+.login-btn:hover {
+  background: #17604f;
+}
+
+.signup-text {
+  font-size: 20px;
+  color: #403c2b;
+  margin-bottom: 25px;
+}
+
+.signup-link {
+  color: #bf750c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signup-link:hover {
+  color: #a75b0b;
+}
+
+.back-btn {
+  background: #17604f;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 63px;
+  height: 63px;
+  font-size: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.15s;
+}
+
+.back-btn:hover {
+  background: #17604f;
+  transform: scale(1.09);
+}
+
+/* Responsive for small screens */
+@media (max-width: 520px) {
+  .login-wrapper {
+    max-width: 97vw;
+    padding: 0 3vw;
+  }
+  .logo {
+    width: 120px;
+  }
+  .app-name {
+    font-size: 35px;
+  }
+  .login-btn {
+    font-size: 21px;
+  }
+  .slogan {
+    font-size: 13px;
+  }
+}

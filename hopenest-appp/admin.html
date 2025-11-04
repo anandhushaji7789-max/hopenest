@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Signup | Hopenest</title>
+  <link rel="stylesheet" href="assets/css/admin.css" />
+</head>
+<body>
+  <div class="container">
+    <img src="assets/img/logo.png" alt="Hopenest Logo" class="logo" />
+    <h2 class="title">Admin Signup</h2>
+
+    <form id="adminSignupForm">
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="text" id="fullname" placeholder="Full Name" required />
+      <div class="password-field">
+        <input type="password" id="password" placeholder="Password" required />
+        <span class="toggle-password" onclick="togglePassword('password', this)">👁️</span>
+      </div>
+      <input type="tel" id="phone" placeholder="Phone (10 digits)" maxlength="10" required />
+      <button type="submit" class="signin-btn">Sign Up</button>
+    </form>
+
+    <button class="back-btn" id="backBtn">←</button>
+  </div>
+
+  <script>
+    // 👁️ Password toggle logic
+    function togglePassword(id, el) {
+      const input = document.getElementById(id);
+      if (input.type === "password") {
+        input.type = "text";
+        el.textContent = "🙈";
+      } else {
+        input.type = "password";
+        el.textContent = "👁️";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("adminSignupForm");
+      const backBtn = document.getElementById("backBtn");
+
+      // ✅ Allowed admin accounts
+      const allowedAdmins = [
+        { email: "vikusambhu23@gmail.com", password: "Vign@2005" },
+        { email: "yoursecondadmin@gmail.com", password: "YourPass2" }
+      ];
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const fullName = document.getElementById("fullname").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+
+        // 📧 Email validation (only Gmail allowed)
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+        if (!emailPattern.test(email)) {
+          alert("❌ Please enter a valid Gmail address.");
+          return;
+        }
+
+        // 📱 Phone validation
+        const phonePattern = /^[0-9]{10}$/;
+        if (!phonePattern.test(phone)) {
+          alert("❌ Phone number must be exactly 10 digits.");
+          return;
+        }
+
+        // 🔐 Admin check
+        const validAdmin = allowedAdmins.find(
+          (admin) =>
+            admin.email.toLowerCase() === email && admin.password === password
+        );
+
+        if (!validAdmin) {
+          alert("❌ Access denied! Only authorized admins can sign in.");
+          console.warn("Unauthorized login attempt:", email);
+          return;
+        }
+
+        // ✅ Save admin credentials ONLY for current session attempt
+        sessionStorage.setItem("signupEmail", email);
+        sessionStorage.setItem("signupPassword", password);
+        sessionStorage.setItem("signupRole", "admin");
+        sessionStorage.setItem("signupFullName", fullName);
+
+        alert(`✅ Welcome, ${fullName}! Redirecting to login...`);
+        window.location.href = "nxtpage.html";
+      });
+
+      // Back button logic
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          window.location.href = "role.html";
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
+

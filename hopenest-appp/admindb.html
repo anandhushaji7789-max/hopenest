@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Hopenest</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base styles matching your existing app */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5ee; /* Light, creamy background */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 400px; /* Standard mobile width constraint */
+            background-color: #fff; /* White content area */
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Slightly stronger shadow */
+            min-height: 100vh;
+        }
+        
+        .content-area {
+            padding: 20px 20px 40px;
+        }
+
+        /* Admin-specific styling */
+        .admin-header {
+            background-color: #38761d; /* Deep Green */
+            color: white;
+            padding: 18px 20px; /* Increased padding */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15); /* Shadow on header */
+        }
+
+        .admin-header h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .admin-header .profile-icon {
+            font-size: 24px;
+            color: #c8e6c9; /* Light green icon for contrast */
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .admin-header .profile-icon:hover {
+            color: white;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 25px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px 10px; /* Reduced vertical padding */
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #888;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .tab-button.active {
+            color: #38761d;
+            border-bottom: 3px solid #38761d;
+            background-color: #f9f9f9; /* Subtle background highlight */
+        }
+
+        /* Metric Cards */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            border-left: 4px solid #38761d;
+            padding-left: 8px;
+        }
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            background-color: #ffffff;
+            padding: 18px 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .metric-card.highlight {
+            background-color: #e6f3d5; /* Very light green accent */
+            border-color: #c8e6c9;
+        }
+
+        .metric-value {
+            font-size: 2.0rem; /* Increased size */
+            font-weight: 800;
+            color: #38761d;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.2;
+            font-weight: 500;
+        }
+
+        /* Action List */
+        .action-list {
+             margin-bottom: 25px;
+        }
+
+        .action-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px; /* Increased margin */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08); /* Smoother shadow */
+            border-left: 6px solid; /* Thicker border highlight */
+            transition: box-shadow 0.2s;
+        }
+        
+        .action-item:hover {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+        
+        .action-item.donor {
+            border-left-color: #38761d; /* Green for Donor */
+            background-color: #f7fff7; /* Very light green background */
+        }
+        
+        .action-item.user {
+            border-left-color: #e65100; /* Orange for User/Recipient */
+            background-color: #fffbf5; /* Very light orange background */
+        }
+
+        .action-details {
+            flex-grow: 1;
+        }
+
+        .action-type {
+            font-size: 0.75rem; /* Slightly smaller */
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 15px; /* Pill shape */
+            display: inline-block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        
+        .action-item.donor .action-type {
+            background-color: #dcedc8;
+            color: #17604f;
+        }
+        
+        .action-item.user .action-type {
+            background-color: #ffccbc;
+            color: #e65100;
+        }
+
+        .action-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        
+        .action-subtitle {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .action-button {
+            padding: 8px 15px;
+            background-color: #17604f;
+            color: white;
+            border: none;
+            border-radius: 8px; /* Slightly more rounded */
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .action-button:hover {
+            background-color: #17604f;
+            transform: translateY(-1px);
+        }
+        
+        .action-button.critical {
+            background-color: #c62828;
+        }
+        
+        .action-button.critical:hover {
+            background-color: #b71c1c;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="admin-header">
+            <h2>Admin Dashboard</h2>
+            <!-- Link updated to use adminst.html -->
+            <a href="adminst.html" title="Settings">
+                <i class="fas fa-cog profile-icon"></i>
+            </a>
+        </header>
+
+        <main class="content-area">
+            
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <div class="tab-button active" onclick="showTab('metrics')">
+                    <i class="fas fa-chart-line"></i> Metrics
+                </div>
+                <div class="tab-button" onclick="showTab('requests')">
+                    <i class="fas fa-exclamation-circle"></i> Action Items
+                </div>
+            </div>
+
+            <!-- 1. Metrics Overview Tab -->
+            <div id="metrics" class="tab-content">
+                <h3 class="section-title">Platform Summary</h3>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">2,580</div>
+                        <div class="metric-label">Total Meals Saved</div>
+                    </div>
+                    <div class="metric-card highlight">
+                        <div class="metric-value">75</div>
+                        <div class="metric-label">Active Donors</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">32</div>
+                        <div class="metric-label">Registered Recipients</div>
+                    </div>
+                    <div class="metric-card highlight">
+                        <div class="metric-value">4</div>
+                        <div class="metric-label">Pending Approvals</div>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">User Growth (Past 30 Days)</h3>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">+12</div>
+                        <div class="metric-label">New Donors</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">+4</div>
+                        <div class="metric-label">New Recipients</div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- 2. Action Items Tab -->
+            <div id="requests" class="tab-content" style="display:none;">
+                <h3 class="section-title">Pending User Approvals</h3>
+                
+                <div class="action-list">
+                    <!-- Donor Approval Request -->
+                    <div class="action-item donor">
+                        <div class="action-details">
+                            <span class="action-type">DONOR</span>
+                            <div class="action-title">New Business: The Daily Bread Bakery</div>
+                            <div class="action-subtitle">Verification pending: ID & license documents</div>
+                        </div>
+                        <button class="action-button">Review</button>
+                    </div>
+                    
+                    <!-- Recipient Approval Request -->
+                    <div class="action-item user">
+                        <div class="action-details">
+                            <span class="action-type">RECIPIENT</span>
+                            <div class="action-title">Organization: Community Soup Kitchen</div>
+                            <div class="action-subtitle">Pending background check</div>
+                        </div>
+                        <button class="action-button">Review</button>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Open Technical Reports</h3>
+
+                <div class="action-list">
+                    <!-- Technical Issue -->
+                    <div class="action-item">
+                        <div class="action-details">
+                            <span class="action-type" style="background-color: #ffcdd2; color: #c62828;">ISSUE</span>
+                            <div class="action-title">App Crash on iOS 17</div>
+                            <div class="action-subtitle">Reported by: Jane Doe (Donor)</div>
+                        </div>
+                        <button class="action-button critical">View</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Simple JavaScript for Tab Switching
+        function showTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+
+            contents.forEach(content => {
+                content.style.display = 'none';
+            });
+
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            document.getElementById(tabId).style.display = 'block';
+            document.querySelector(`.tab-button[onclick="showTab('${tabId}')"]`).classList.add('active');
+        }
+
+        // Initial tab load
+        window.onload = () => showTab('metrics');
+    </script>
+</body>
+</html>
