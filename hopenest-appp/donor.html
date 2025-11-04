@@ -13,7 +13,7 @@
     <h2 class="title">Hopenest</h2>
     <h3 class="subtitle">Donor Signup</h3>
 
-    <form id="donorForm" class="signup-form">
+    <form id="donorForm" class="signup-form" novalidate>
       <input type="email" id="email" placeholder="Email" required>
       <div class="password-field">
         <input type="password" id="password" placeholder="Password" required>
@@ -35,6 +35,7 @@
     </form>
   </div>
 
+  <script src="assets/js/config.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const donorForm = document.getElementById("donorForm");
@@ -60,7 +61,7 @@
       }
 
       // 🧾 Validate and submit form
-      donorForm.addEventListener("submit", (e) => {
+      donorForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
         const email = document.getElementById("email").value.trim();
@@ -103,14 +104,34 @@
           return;
         }
 
-        // ✅ Save donor data ONLY for CURRENT SESSION ATTEMPT
-        sessionStorage.setItem("signupEmail", email);
-        sessionStorage.setItem("signupPassword", password);
-        sessionStorage.setItem("signupRole", "donor");
-        sessionStorage.setItem("signupFullName", fullName);
+        // Show loading state
+        const submitBtn = donorForm.querySelector('button[type="submit"]');
+        showLoading(submitBtn);
 
-        alert("✅ Signup successful!");
-        window.location.href = "nxtpage.html";
+        try {
+          // Call API to register user
+          const response = await apiRequest('/auth/signup', {
+            method: 'POST',
+            body: JSON.stringify({
+              name: fullName,
+              email: email,
+              phone: phone,
+              password: password,
+              role: 'donor',
+              address: `License: ${licenseNumber}, Aadhaar: ${aadhaar}`
+            })
+          });
+
+          // Save auth token and user data
+          setAuthToken(response.token);
+          setCurrentUser(response.user);
+
+          alert("✅ Signup successful! You can now login.");
+          window.location.href = "nxtpage.html";
+        } catch (error) {
+          hideLoading(submitBtn);
+          alert(`❌ Signup failed: ${error.message}`);
+        }
       });
     });
   </script>

@@ -38,6 +38,7 @@
     <button id="backBtn" class="back-btn">←</button>
   </div>
 
+  <script src="assets/js/config.js"></script>
   <script>
     // 👁️ Password toggle function
     function togglePassword(id, el) {
@@ -55,7 +56,7 @@
       const form = document.getElementById("signupForm");
       const backBtn = document.getElementById("backBtn");
 
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
         const fullName = document.getElementById("fullname").value.trim();
@@ -81,14 +82,35 @@
           alert("⚠️ You must agree to the terms & conditions.");
           return;
         }
-        // Save for this session only
-        sessionStorage.setItem("signupFullName", fullName);
-        sessionStorage.setItem("signupEmail", email);
-        sessionStorage.setItem("signupPassword", password);
-        sessionStorage.setItem("signupRole", "user");
 
-        alert(`✅ Account created successfully! Welcome, ${fullName}.`);
-        window.location.href = "nxtpage.html";
+        // Show loading state
+        const submitBtn = form.querySelector('button[type="submit"]');
+        showLoading(submitBtn);
+
+        try {
+          // Call API to register user
+          const response = await apiRequest('/auth/signup', {
+            method: 'POST',
+            body: JSON.stringify({
+              name: fullName,
+              email: email,
+              phone: '0000000000', // Default phone for users
+              password: password,
+              role: 'user',
+              address: ''
+            })
+          });
+
+          // Save auth token and user data
+          setAuthToken(response.token);
+          setCurrentUser(response.user);
+
+          alert(`✅ Account created successfully! Welcome, ${fullName}. You can now login.`);
+          window.location.href = "nxtpage.html";
+        } catch (error) {
+          hideLoading(submitBtn);
+          alert(`❌ Signup failed: ${error.message}`);
+        }
       });
 
       // Back button to role selection

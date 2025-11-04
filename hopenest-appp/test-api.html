@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Test - Hopenest</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-section {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #2c5f2d;
+      border-bottom: 2px solid #2c5f2d;
+      padding-bottom: 10px;
+    }
+    button {
+      background: #2c5f2d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background: #1e4620;
+    }
+    .result {
+      background: #f9f9f9;
+      padding: 15px;
+      margin-top: 10px;
+      border-left: 4px solid #2c5f2d;
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .success { border-left-color: #28a745; }
+    .error { border-left-color: #dc3545; }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌟 Hopenest API Test</h1>
+  
+  <div class="test-section">
+    <h2>1. Server Health Check</h2>
+    <button onclick="testHealth()">Test Server</button>
+    <div id="healthResult" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>2. User Signup (Test User)</h2>
+    <input type="text" id="signupName" placeholder="Full Name" value="Test User">
+    <input type="email" id="signupEmail" placeholder="Email" value="testuser@example.com">
+    <input type="tel" id="signupPhone" placeholder="Phone" value="9876543210">
+    <input type="password" id="signupPassword" placeholder="Password" value="TestPass123!">
+    <button onclick="testSignup()">Sign Up</button>
+    <div id="signupResult" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>3. User Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email" value="testuser@example.com">
+    <input type="password" id="loginPassword" placeholder="Password" value="TestPass123!">
+    <button onclick="testLogin()">Login</button>
+    <div id="loginResult" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>4. Current User Info</h2>
+    <button onclick="showCurrentUser()">Show Current User</button>
+    <button onclick="logout()">Logout</button>
+    <div id="userResult" class="result"></div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script>
+    async function testHealth() {
+      const result = document.getElementById('healthResult');
+      result.textContent = 'Testing...';
+      
+      try {
+        const response = await fetch('http://localhost:3000/api/health');
+        const data = await response.json();
+        result.className = 'result success';
+        result.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        result.className = 'result error';
+        result.textContent = 'Error: ' + error.message;
+      }
+    }
+
+    async function testSignup() {
+      const result = document.getElementById('signupResult');
+      result.textContent = 'Signing up...';
+      
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const phone = document.getElementById('signupPhone').value;
+      const password = document.getElementById('signupPassword').value;
+      
+      try {
+        const response = await apiRequest('/auth/signup', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone,
+            password: password,
+            role: 'user',
+            address: 'Test Address'
+          })
+        });
+        
+        setAuthToken(response.token);
+        setCurrentUser(response.user);
+        
+        result.className = 'result success';
+        result.textContent = '✅ Signup successful!\n\n' + JSON.stringify(response, null, 2);
+      } catch (error) {
+        result.className = 'result error';
+        result.textContent = '❌ Error: ' + error.message;
+      }
+    }
+
+    async function testLogin() {
+      const result = document.getElementById('loginResult');
+      result.textContent = 'Logging in...';
+      
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      try {
+        const response = await apiRequest('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: email,
+            password: password
+          })
+        });
+        
+        setAuthToken(response.token);
+        setCurrentUser(response.user);
+        
+        result.className = 'result success';
+        result.textContent = '✅ Login successful!\n\n' + JSON.stringify(response, null, 2);
+      } catch (error) {
+        result.className = 'result error';
+        result.textContent = '❌ Error: ' + error.message;
+      }
+    }
+
+    function showCurrentUser() {
+      const result = document.getElementById('userResult');
+      const user = getCurrentUser();
+      const token = getAuthToken();
+      
+      if (user && token) {
+        result.className = 'result success';
+        result.textContent = '✅ Logged in as:\n\n' + JSON.stringify(user, null, 2) + '\n\nToken: ' + token.substring(0, 50) + '...';
+      } else {
+        result.className = 'result';
+        result.textContent = 'No user logged in';
+      }
+    }
+
+    function logout() {
+      clearAuth();
+      const result = document.getElementById('userResult');
+      result.className = 'result success';
+      result.textContent = '✅ Logged out successfully';
+    }
+  </script>
+</body>
+</html>

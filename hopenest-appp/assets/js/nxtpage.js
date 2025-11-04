@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const backBtn = document.getElementById("backBtn");
   if (backBtn) {
     backBtn.addEventListener("click", () => {
-      sessionStorage.removeItem("selectedRole");
       window.location.href = "role.html";
     });
   }
@@ -23,40 +22,62 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Login logic (single-session validation)
+  // Login logic with backend API
   const form = document.getElementById("loginForm");
   if (form) {
-    form.addEventListener("submit", function(e) {
+    form.addEventListener("submit", async function(e) {
       e.preventDefault();
+      
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
-      const sessionEmail = sessionStorage.getItem("signupEmail");
-      const sessionPassword = sessionStorage.getItem("signupPassword");
-      const role = sessionStorage.getItem("signupRole");
 
-      if (!sessionEmail || !sessionPassword) {
-        alert("No signup attempt found for this session.");
+      if (!email || !password) {
+        alert("⚠️ Please enter both email and password.");
         return;
       }
 
-      if (email === sessionEmail && password === sessionPassword) {
-        // Success: redirect to dashboard
+      // Show loading state
+      const submitBtn = form.querySelector('button[type="submit"]');
+      showLoading(submitBtn);
+
+      try {
+        // Call API to login
+        const response = await apiRequest('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: email,
+            password: password
+          })
+        });
+
+        // Save auth token and user data
+        setAuthToken(response.token);
+        setCurrentUser(response.user);
+
+        // Redirect based on user role
         const routes = {
-          // Assuming 'donordb.html' is inside the 'your-project-folder'
           donor: "your-project-folder/donordb.html", 
-          
-          // FIX: The user dashboard is inside the 'user-flow' folder
           user: "user-flow/userdb.html", 
-          
-          // Assuming 'admindb.html' is in the root folder
           admin: "admindb.html"
         };
+
+        const role = response.user.role;
+        alert(`✅ Welcome back, ${response.user.name}!`);
+        window.location.href = routes[role] || "index.html";
         
-        // This will redirect to the correct dashboard based on the stored role
-        window.location.href = routes[role] || "nxtpage.html";
-      } else {
-        alert("❌ Invalid credentials for this session.");
+      } catch (error) {
+        hideLoading(submitBtn);
+        alert(`❌ Login failed: ${error.message}`);
       }
+    });
+  }
+
+  // Sign up link - redirect to role selection
+  const signupLink = document.getElementById("signupLink");
+  if (signupLink) {
+    signupLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.location.href = "role.html";
     });
   }
 });
